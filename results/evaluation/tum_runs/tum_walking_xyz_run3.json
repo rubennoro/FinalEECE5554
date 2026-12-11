@@ -1,0 +1,12 @@
+{
+  "name": "tum_walking_xyz_run3",
+  "matched_poses": 55,
+  "estimate_poses": 55,
+  "duration_s": 28.0,
+  "gt_path_length_m": 5.58,
+  "scale": 6.4122,
+  "ate_rmse_m": 0.0116,
+  "ate_mean_m": 0.01,
+  "ate_median_m": 0.0092,
+  "ate_max_m": 0.0318
+}
