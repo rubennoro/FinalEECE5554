@@ -38,8 +38,8 @@ def associate(t_est, t_gt, max_diff):
     return np.flatnonzero(ok), idx[ok]
 
 
-def umeyama(src, dst):
-    """Sim(3) alignment: dst ~ s * R @ src + t."""
+def umeyama(src, dst, with_scale=True):
+    """Sim(3) alignment dst ~ s * R @ src + t; with_scale=False fixes s=1 (rigid SE(3))."""
     mu_s, mu_d = src.mean(0), dst.mean(0)
     s0, d0 = src - mu_s, dst - mu_d
     u, d, vt = np.linalg.svd(d0.T @ s0 / len(src))
@@ -47,7 +47,7 @@ def umeyama(src, dst):
     if np.linalg.det(u) * np.linalg.det(vt) < 0:
         sign[2, 2] = -1
     r = u @ sign @ vt
-    scale = np.trace(np.diag(d) @ sign) / s0.var(0).sum()
+    scale = np.trace(np.diag(d) @ sign) / s0.var(0).sum() if with_scale else 1.0
     return scale, r, mu_d - scale * r @ mu_s
 
 

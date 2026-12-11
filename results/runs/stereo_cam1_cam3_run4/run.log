@@ -1,0 +1,69 @@
+num_seq = 1
+Loading images for sequence 0...LOADED!
+
+-------
+
+ORB-SLAM3 Copyright (C) 2017-2020 Carlos Campos, Richard Elvira, Juan J. Gómez, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+ORB-SLAM2 Copyright (C) 2014-2016 Raúl Mur-Artal, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+This program comes with ABSOLUTELY NO WARRANTY;
+This is free software, and you are welcome to redistribute it
+under certain conditions. See LICENSE.txt.
+
+Input sensor was set to: Stereo
+Loading settings from /home/michaelclaudio/Desktop/eece5554/FinalEECE5554/ORB_SLAM3/Examples/Stereo/NEU_stereo_cam1_cam3.yaml
+Camera1.k3 optional parameter does not exist...
+	-Loaded camera 1
+Camera2.k3 optional parameter does not exist...
+	-Loaded camera 2
+Camera.newHeight optional parameter does not exist...
+Camera.newWidth optional parameter does not exist...
+	-Loaded image info
+	-Loaded ORB settings
+Viewer.imageViewScale optional parameter does not exist...
+	-Loaded viewer settings
+System.LoadAtlasFromFile optional parameter does not exist...
+System.SaveAtlasToFile optional parameter does not exist...
+	-Loaded Atlas settings
+System.thFarPoints optional parameter does not exist...
+	-Loaded misc parameters
+	-Computed rectification maps
+----------------------------------
+SLAM settings: 
+	-Camera 1 parameters (Pinhole): [ 893.6263427734375 893.96551513671875 376.9534912109375 266.571533203125 ]
+	-Camera 1 distortion parameters: [  -0.2127210944890976 0.18283401429653168 -0.00018083865870721638 0.0011164116440340877 ]
+	-Camera 2 parameters (Pinhole: [ 890.4130859375 890.59637451171875 370.45236206054688 281.40396118164062 ]
+	-Camera 1 distortion parameters: [  -0.20384682714939117 0.13909704983234406 0.00020344981749076396 7.5138341344427317e-05 ]
+	-Original image size: [ 720 , 540 ]
+	-Current image size: [ 720 , 540 ]
+	-Camera 1 parameters after rectification: [  892.28094482421875 892.28094482421875 374.97708129882812 274.217041015625 ]
+	-Sequence FPS: 20
+	-Stereo baseline: 0.32837879657745361
+	-Stereo depth threshold : 60
+	-Features per image: 1500
+	-ORB scale factor: 1.2000000476837158
+	-ORB number of scales: 8
+	-Initial FAST threshold: 20
+	-Min FAST threshold: 7
+
+
+Loading ORB Vocabulary. This could take a while...
+Vocabulary loaded!
+
+Initialization of Atlas from scratch 
+Creation of new map with id: 0
+Creation of new map with last KF id: 0
+Seq. Name: 
+There are 1 cameras in the atlas
+Camera 0 is pinhole
+First KF:0; Map init KF:0
+New Map created with 704 points
+Shutdown
+
+Saving trajectory to CameraTrajectory.txt ...
+There are 1 maps in the atlas
+  Map 0 has 131 KFs
+
+End of saving trajectory to CameraTrajectory.txt ...
+
+Saving keyframe trajectory to KeyFrameTrajectory.txt ...
+exit=0

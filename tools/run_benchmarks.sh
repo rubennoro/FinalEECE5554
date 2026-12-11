@@ -3,8 +3,9 @@
 # Real-time playback is kept, so tracking behaviour matches a normal run. Outputs go to results/runs/.
 # Usage: run_benchmarks.sh [EUROC_REPS=5] [NEU_LAST_REP=1] [NEU_FIRST_REP=1]
 set -u
-ROOT=~/Desktop/eece5554
-ORB=$ROOT/FinalEECE5554/ORB_SLAM3
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ORB=$ROOT/ORB_SLAM3
+DATA=$ROOT/../datasets
 REPS=${1:-5}
 NEU_LAST=${2:-1}
 NEU_FIRST=${3:-1}
@@ -15,7 +16,7 @@ for rep in $(seq 1 "$REPS"); do
     out=$ROOT/results/runs/euroc_${s}_run$rep
     mkdir -p "$out"
     (cd "$out" && "$ORB/Examples/Monocular/mono_euroc" "$ORB/Vocabulary/ORBvoc.txt" \
-      "$ORB/Examples/Monocular/EuRoC.yaml" "$ROOT/datasets/euroc/${DIR[$s]}" \
+      "$ORB/Examples/Monocular/EuRoC.yaml" "$DATA/euroc/${DIR[$s]}" \
       "$ORB/Examples/Monocular/EuRoC_TimeStamps/$s.txt" > run.log 2>&1; echo "exit=$?" >> run.log) &
   done
   wait
@@ -24,7 +25,7 @@ done
 
 for rep in $(seq "$NEU_FIRST" "$NEU_LAST"); do
   out=$ROOT/results/runs/neu_cam0_run$rep
-  D=$ROOT/datasets/neu_converted/isec_cam0
+  D=$DATA/neu_converted/isec_cam0
   mkdir -p "$out"
   (cd "$out" && "$ORB/Examples/Monocular/mono_euroc" "$ORB/Vocabulary/ORBvoc.txt" \
     "$ORB/Examples/Monocular/NEU_cam0.yaml" "$D" "$D/times.txt" > run.log 2>&1; echo "exit=$?" >> run.log)
